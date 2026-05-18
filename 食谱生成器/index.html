@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家常食谱 - 发现美味</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">🏠 家常食谱</h1>
+            <p class="tagline">用心烹饪，品味家的温暖</p>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- 搜索区域 -->
+            <section class="search-section">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="输入你拥有的食材，如：鸡蛋 番茄 土豆（用空格分隔）" class="search-input">
+                    <button id="searchBtn" class="search-btn">🔍 找食谱</button>
+                </div>
+                
+                <!-- 匹配模式选择 -->
+                <div class="match-mode-section">
+                    <label class="match-mode-label">匹配模式：</label>
+                    <div class="match-mode-options">
+                        <label class="match-mode-option">
+                            <input type="radio" name="matchMode" value="loose" checked>
+                            <span>宽松匹配（包含任意食材）</span>
+                        </label>
+                        <label class="match-mode-option">
+                            <input type="radio" name="matchMode" value="strict">
+                            <span>严格匹配（必须包含所有食材）</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- 高级筛选 -->
+                <div class="filter-section">
+                    <div class="filter-group">
+                        <label>烹饪时间：</label>
+                        <select id="timeFilter">
+                            <option value="">全部</option>
+                            <option value="15">15分钟以内</option>
+                            <option value="30">30分钟以内</option>
+                            <option value="60">1小时以内</option>
+                            <option value="120">2小时以内</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>难度：</label>
+                        <select id="difficultyFilter">
+                            <option value="">全部</option>
+                            <option value="简单">简单</option>
+                            <option value="中等">中等</option>
+                            <option value="困难">困难</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>菜系：</label>
+                        <select id="cuisineFilter">
+                            <option value="">全部</option>
+                            <option value="川菜">川菜</option>
+                            <option value="粤菜">粤菜</option>
+                            <option value="湘菜">湘菜</option>
+                            <option value="鲁菜">鲁菜</option>
+                            <option value="苏菜">苏菜</option>
+                            <option value="家常菜">家常菜</option>
+                            <option value="西餐">西餐</option>
+                            <option value="日韩料理">日韩料理</option>
+                            <option value="烘焙">烘焙</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>类型：</label>
+                        <select id="typeFilter">
+                            <option value="">全部</option>
+                            <option value="荤菜">荤菜</option>
+                            <option value="素菜">素菜</option>
+                            <option value="汤羹">汤羹</option>
+                            <option value="主食">主食</option>
+                            <option value="甜点">甜点</option>
+                            <option value="饮品">饮品</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 智能推荐 -->
+            <section class="recommend-section" id="recommendSection" style="display: none;">
+                <h2>🎯 为您推荐</h2>
+                <p class="recommend-desc" id="recommendDesc">根据您拥有的食材，为您找到以下食谱：</p>
+                <div class="recipe-grid" id="recommendGrid"></div>
+            </section>
+
+            <!-- 热门食材快捷搜索 -->
+            <section class="quick-tags">
+                <h3>热门食材</h3>
+                <div class="tags" id="popularTags">
+                    <span class="tag" data-ingredient="鸡蛋">鸡蛋</span>
+                    <span class="tag" data-ingredient="猪肉">猪肉</span>
+                    <span class="tag" data-ingredient="鸡肉">鸡肉</span>
+                    <span class="tag" data-ingredient="牛肉">牛肉</span>
+                    <span class="tag" data-ingredient="豆腐">豆腐</span>
+                    <span class="tag" data-ingredient="土豆">土豆</span>
+                    <span class="tag" data-ingredient="番茄">番茄</span>
+                    <span class="tag" data-ingredient="茄子">茄子</span>
+                    <span class="tag" data-ingredient="鱼">鱼</span>
+                    <span class="tag" data-ingredient="虾">虾</span>
+                </div>
+            </section>
+
+            <!-- 食谱列表 -->
+            <section class="recipes-section">
+                <div class="section-header">
+                    <h2>📖 全部食谱</h2>
+                    <span class="result-count" id="resultCount">共 400+ 道食谱</span>
+                </div>
+                <div class="recipe-grid" id="recipeGrid"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 食谱详情弹窗 -->
+    <div class="modal" id="recipeModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <div class="recipe-detail" id="recipeDetail"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>家常食谱 - 让烹饪变得简单有趣</p>
+        </div>
+    </footer>
+
+    <script src="recipes-data.js"></script>
+    <script src="recipes-data-additional.js"></script>
+    <script src="recipes-data-more.js"></script>
+    <script src="recipes-data-extended.js"></script>
+    <script src="recipes-data-soups.js"></script>
+    <script src="recipes-data-western.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
